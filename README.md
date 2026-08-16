@@ -48,19 +48,6 @@ python scripts/evaluate.py --model regnet \
     --ann data/annotations.csv --out runs/regnet/eval
 ```
 
-## Generating virtual lesions
-
-```bash
-python scripts/generate_lesions.py \
-    --gan-checkpoint runs/gan/psoriasis_gan_final.pt \
-    --config configs/gan.yaml --sweep E --out runs/gan/generated
-```
-
-## Analysis report
-
-The complete analysis report is provided as `analysis_pipeline.Rmd`, rendered
-to `analysis_pipeline.html` and `analysis_pipeline.pdf`.
-
 ## Tests
 
 ```bash
