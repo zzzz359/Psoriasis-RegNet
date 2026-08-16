@@ -1,0 +1,30 @@
+# Psoriasis-GAN — full configuration (matches manuscript §4.2)
+data:
+  root: data
+  ann_file: data/annotations.csv
+  num_workers: 4
+
+gan:
+  resolution: 1024          # StyleGAN2 output resolution
+  latent_dim: 128           # z
+  w_dim: 512                # style / w space
+  cond_dim: 3               # c = [E, S, I]
+  map_z_layers: 8           # MLP_z (Eq. 3)
+  map_c_layers: 4           # MLP_c (Eq. 3)
+  channel_multiplier: 1.0
+  gp_lambda: 10.0
+  n_critic: 5
+  total_kimg: 25000         # 25 million images
+  batch_size: 16
+  lr_g: 0.0001
+  lr_d: 0.0001
+  betas: [0.0, 0.9]
+  fid_interval_kimg: 500
+  sample_interval_kimg: 100
+
+train:
+  seed: 42
+  device: auto
+  out_dir: runs/gan
+  log_interval: 50
+  mixed_precision: false
